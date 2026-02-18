@@ -354,7 +354,7 @@ static const nrf_pwm_sequence_t *pac_modulator(pac_codec *d, uint8_t *buf) {
     // No polarity bits needed — avoids edge-case ambiguity with compare = 0.
     for (int i = 0; i < PAC_FRAME_BITS; i++) {
         m_pac_pwm_seq_vals[i].channel_0 = bits[i] ? PAC_RF_PER_BIT : 0;
-        m_pac_pwm_seq_vals[i].counter_top = PAC_RF_PER_BIT;
+        m_pac_pwm_seq_vals[i].counter_top = PAC_RF_PER_BIT - 1;
     }
     return &m_pac_pwm_seq;
 }
